@@ -17,7 +17,7 @@
 
         <article class="post-detail-card reveal">
             <header class="post-detail-header">
-                <span class="eyebrow">Observatório</span>
+                <span class="eyebrow">Postagens feitas pela Maré</span>
                 <h1>{{ postagem.title }}</h1>
                 <span class="post-card-meta">
                     {{ postagem.published_at|date:"d/m/Y"|default:postagem.created_at|date:"d/m/Y" }}{% if postagem.author %} · {{ postagem.author.get_full_name|default:postagem.author.username }}{% endif %}

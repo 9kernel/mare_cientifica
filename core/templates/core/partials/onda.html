@@ -1,9 +1,7 @@
-{% comment %}
-Divisor ondulado entre seções da home — lembra o mar entre uma "maré" e outra.
-A classe define as cores: background = seção de cima; color = cor da onda (seção de baixo).
-{% endcomment %}
-<div class="wave-divider wave-animada {{ classe|default:"wave-onda-roxa" }}" aria-hidden="true">
-    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" focusable="false">
-        <path class="wave-path" d="M0,44 C120,84 260,90 420,58 C580,26 660,14 820,32 C980,50 1060,86 1220,72 C1330,62 1390,46 1440,38 L1440,90 L0,90 Z"/>
-    </svg>
+{% load static %}
+<div class="wave-divider {{ classe }}" aria-hidden="true">
+    <canvas data-wave="{{ perfil }}"></canvas>
+    {% if perfil == "footer" %}
+        <img class="footer-wave-boat" src="{% static 'core/img/mare/barco-isolado.png' %}" alt="">
+    {% endif %}
 </div>

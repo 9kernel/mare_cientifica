@@ -20,7 +20,7 @@
         </div>
     </div>
 
-    {% include "core/partials/onda.html" with classe="wave-onda-roxa" %}
+    {% include "core/partials/onda.html" with classe="wave-onda-roxa" perfil="hero" %}
 
     <div class="hero-manifesto">
         <div class="container manifesto-grid">
@@ -46,7 +46,7 @@
     </div>
 </section>
 
-{% include "core/partials/onda.html" with classe="wave-onda-papel" %}
+{% include "core/partials/onda.html" with classe="wave-onda-papel" perfil="about" %}
 
 <section class="section about" id="sobre">
     <div class="container">
@@ -84,6 +84,8 @@
     </div>
 </section>
 
+{% include "core/partials/onda.html" with classe="wave-onda-papel-creme" perfil="contents" %}
+
 <section class="section contents" id="conteudos">
     <div class="container contents-grid">
         <div class="contents-copy reveal">
@@ -115,7 +117,7 @@
     </div>
 </section>
 
-{% include "core/partials/onda.html" with classe="wave-onda-roxa" %}
+{% include "core/partials/onda.html" with classe="wave-onda-roxa" perfil="observatory" %}
 
 <section class="section observatory" id="observatorio">
     <div class="container observatory-grid">
@@ -125,7 +127,7 @@
             <p>Notícias · pesquisas · dados · artigos</p>
         </div>
         <div class="observatory-copy reveal">
-            <span class="eyebrow eyebrow-light">Observatório</span>
+            <span class="eyebrow eyebrow-light">Postagens feitas pela Maré</span>
             <h2>Conhecimento também se constrói acompanhando o que acontece ao nosso redor.</h2>
             <p>Reúne notícias, pesquisas, dados e artigos sobre ciência, natureza e territórios em movimento.</p>
             <p>Um espaço para compartilhar perguntas, descobertas e referências que passam pelo nosso radar</p>
@@ -146,7 +148,7 @@
     </div>
 </section>
 
-{% include "core/partials/onda.html" with classe="wave-onda-branca" %}
+{% include "core/partials/onda.html" with classe="wave-onda-branca" perfil="conecta" %}
 
 <section class="section conecta" id="conecta">
     <div class="container conecta-grid">
@@ -167,7 +169,7 @@
     </div>
 </section>
 
-{% include "core/partials/onda.html" with classe="wave-onda-laranja" %}
+{% include "core/partials/onda.html" with classe="wave-onda-laranja" perfil="participate" %}
 
 <section class="section participate" id="participe">
     <div class="container">
@@ -192,7 +194,7 @@
     </div>
 </section>
 
-{% include "core/partials/onda.html" with classe="wave-onda-creme" %}
+{% include "core/partials/onda.html" with classe="wave-onda-creme" perfil="contact" %}
 
 <section class="section contact" id="contato">
     <div class="container contato-slogan reveal">
@@ -200,5 +202,5 @@
     </div>
 </section>
 
-{% include "core/partials/onda.html" with classe="wave-onda-roxa-escura" %}
+{% include "core/partials/onda.html" with classe="wave-onda-roxa-escura" perfil="footer" %}
 {% endblock %}
