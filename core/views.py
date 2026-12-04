@@ -1,0 +1,44 @@
+"""Views responsáveis pela página pública do site."""
+
+from django.contrib import messages
+from django.shortcuts import redirect, render
+
+from .captcha import create_captcha, validate_captcha
+from .forms import ContactForm
+
+
+def home(request):
+    """Exibe a landing page e processa o formulário de contato.
+
+    Em requisições GET, um formulário vazio é exibido. Em requisições POST,
+    os dados são validados e, se estiverem corretos, a mensagem é persistida
+    no banco de dados e o visitante recebe uma confirmação.
+    """
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+        form_is_valid = form.is_valid()
+        captcha_is_valid = validate_captcha(
+            request.session, form.cleaned_data.get("captcha", "")
+        )
+
+        if form_is_valid and captcha_is_valid:
+            form.save()
+            messages.success(
+                request,
+                "Mensagem enviada com sucesso. Entraremos em contato em breve!",
+            )
+            return redirect("core:home")
+        elif not captcha_is_valid and "captcha" not in form.errors:
+            form.add_error(
+                "captcha",
+                "Os números estão incorretos ou expiraram. Tente o novo código.",
+            )
+    else:
+        form = ContactForm()
+
+    captcha_images = create_captcha(request.session)
+    return render(
+        request,
+        "core/home.html",
+        {"form": form, "captcha_images": captcha_images},
+    )

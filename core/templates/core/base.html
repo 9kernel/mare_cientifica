@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Maré Científica: ciência em movimento entre pessoas, territórios e experiências.">
+    <meta name="theme-color" content="#623366">
+    <title>{% block title %}Maré Científica | Ciência em movimento{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=20260825-5">
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header" id="topo">
+        <div class="container header-inner">
+            <a class="brand" href="#inicio" aria-label="Maré Científica — início">
+                <img src="{% static 'core/img/mare/marca-colorida.png' %}" alt="Maré Científica" width="1200" height="534">
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-nav" id="main-navigation" aria-label="Navegação principal">
+                <a href="#inicio">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#conteudos">Conteúdos</a>
+                <a href="#observatorio">Observatório</a>
+                <a href="#conecta">Conecta</a>
+                <a class="nav-cta" href="#participe">Participe</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo">{% block content %}{% endblock %}</main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#topo" aria-label="Voltar ao topo"><img src="{% static 'core/img/mare/marca-branca.png' %}" alt="Maré Científica" width="1325" height="586"></a>
+                <p>Ciência que se movimenta entre pessoas, territórios e experiências.</p>
+            </div>
+            <div class="footer-nav">
+                <strong>Navegue</strong>
+                <a href="#sobre">Sobre a Maré</a><a href="#conteudos">Conteúdos</a><a href="#observatorio">Observatório</a><a href="#conecta">Conecta</a>
+            </div>
+            <div class="footer-nav">
+                <strong>Construa com a gente</strong>
+                <a href="#participe">Participe e apoie</a><a href="#contato">Entre em contato</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© <span id="current-year"></span> Maré Científica.</p><p>Aqui ninguém navega sozinho.</p>
+        </div>
+    </footer>
+    <script src="{% static 'core/js/main.js' %}" defer></script>
+</body>
+</html>

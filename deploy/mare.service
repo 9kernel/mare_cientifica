@@ -1,0 +1,23 @@
+[Unit]
+Description=Mare Django application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mare
+Group=mare
+WorkingDirectory=/var/www/mare
+EnvironmentFile=/etc/mare.env
+ExecStart=/var/www/mare/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - config.wsgi:application
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/mare
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
