@@ -12,5 +12,5 @@ class PostAdmin(admin.ModelAdmin):
     list_display = ("title", "status", "author", "published_at", "created_at")
     list_filter = ("status", "created_at")
     search_fields = ("title", "summary", "content")
-    prepopulated_fields = {"slug": ("title",)}
+    filter_horizontal = ("topics",)
     ordering = ("-created_at",)

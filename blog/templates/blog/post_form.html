@@ -48,6 +48,12 @@
                 <small class="captcha-help">Texto curto exibido no card da listagem. Se ficar vazio, um trecho do conteúdo é usado.</small>
             </div>
 
+            <fieldset class="post-topic-field">
+                <legend>Temas</legend>
+                {{ form.topics }}
+                {% for error in form.topics.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+            </fieldset>
+
             <div class="form-group">
                 <label for="{{ form.content.id_for_label }}">Conteúdo *</label>
                 <div class="editor-mount" id="editor"></div>

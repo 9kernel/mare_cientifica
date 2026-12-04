@@ -12,7 +12,7 @@ from django.utils import timezone
 from PIL import Image as PILImage
 
 from .forms import PostForm
-from .models import Post
+from .models import Post, Topic
 
 MEDIA_ROOT_TEMPORARIO = tempfile.mkdtemp()
 
@@ -41,6 +41,21 @@ class BlogTests(TestCase):
         """Autentica o cliente de testes como membro da equipe."""
         self.client.force_login(self.equipe)
 
+    def test_admin_adiciona_postagem_com_slug_automatico(self):
+        admin = get_user_model().objects.create_superuser("admin-blog")
+        self.client.force_login(admin)
+        url = reverse("admin:blog_post_add")
+
+        self.assertEqual(self.client.get(url, secure=True).status_code, 200)
+        response = self.client.post(
+            url,
+            {"title": "Maré no Django Admin", "content": "Conteúdo.", "status": Post.Status.DRAFT},
+            secure=True,
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Post.objects.get().slug, "mare-no-django-admin")
+
     def test_gerenciar_exige_login_de_equipe(self):
         """Rotas de gerenciamento redirecionam visitantes para o login."""
         for url in (
@@ -52,6 +67,35 @@ class BlogTests(TestCase):
             response = self.client.get(url, secure=True)
             self.assertEqual(response.status_code, 302)
             self.assertIn(reverse("core:login"), response.url)
+
+    def test_editor_classifica_postagem_e_lista_filtra_por_tema(self):
+        self.entrar_como_equipe()
+        temas = ["educacao-ambiental", "agua-e-rios"]
+        self.assertEqual(Topic.objects.count(), 8)
+        dados = {
+            "title": "Oficina na nascente",
+            "content": "<p>Atividade em campo.</p>",
+            "status": Post.Status.PUBLISHED,
+            "topics": temas,
+        }
+        resposta = self.client.post(reverse("blog:create"), dados, secure=True)
+        self.assertEqual(resposta.status_code, 302)
+        postagem = Post.objects.get()
+        self.assertCountEqual(postagem.topics.values_list("pk", flat=True), temas)
+        Post.objects.create(title="Postagem antiga", content="Texto", status=Post.Status.PUBLISHED)
+
+        lista = reverse("blog:list")
+        filtrada = self.client.get(lista, {"tema": temas[0]}, secure=True)
+        self.assertContains(filtrada, postagem.title)
+        self.assertNotContains(filtrada, "Postagem antiga")
+        self.assertContains(self.client.get(lista, secure=True), "Postagem antiga")
+        detalhe = self.client.get(reverse("blog:detail", args=[postagem.slug]), secure=True)
+        self.assertContains(detalhe, f'{lista}?tema={temas[1]}')
+
+        dados["topics"] = [temas[1]]
+        resposta = self.client.post(reverse("blog:update", args=[postagem.pk]), dados, secure=True)
+        self.assertEqual(resposta.status_code, 302)
+        self.assertEqual(list(postagem.topics.values_list("pk", flat=True)), [temas[1]])
 
     def test_upload_exige_login_de_equipe(self):
         """O endpoint de upload rejeita requisições anônimas."""

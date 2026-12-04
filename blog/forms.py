@@ -53,8 +53,9 @@ class PostForm(forms.ModelForm):
         """Configuração de campos e widgets do formulário."""
 
         model = Post
-        fields = ("title", "summary", "cover", "status", "content")
+        fields = ("title", "summary", "cover", "status", "topics", "content")
         widgets = {
+            "topics": forms.CheckboxSelectMultiple,
             "title": forms.TextInput(
                 attrs={
                     "placeholder": "Título da postagem",

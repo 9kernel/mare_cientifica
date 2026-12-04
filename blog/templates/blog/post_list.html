@@ -12,6 +12,13 @@
             <p>Notícias, pesquisas, dados e artigos sobre ciência, natureza e territórios em movimento.</p>
         </div>
 
+        <nav class="post-topics" aria-label="Filtrar postagens por tema">
+            <a href="{% url 'blog:list' %}"{% if not tema_atual %} aria-current="true"{% endif %}>Todos os temas</a>
+            {% for tema in temas %}
+            <a href="{% url 'blog:list' %}?tema={{ tema.code }}"{% if tema == tema_atual %} aria-current="true"{% endif %}>{{ tema.name }}</a>
+            {% endfor %}
+        </nav>
+
         {% if pagina %}
         <div class="post-grid">
             {% for postagem in pagina %}
@@ -37,14 +44,18 @@
 
         {% if pagina.has_other_pages %}
         <nav class="pagination" aria-label="Paginação de postagens">
-            {% if pagina.has_previous %}<a href="?page={{ pagina.previous_page_number }}">← Anterior</a>{% endif %}
+            {% if pagina.has_previous %}<a href="{% querystring page=pagina.previous_page_number %}">← Anterior</a>{% endif %}
             <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
-            {% if pagina.has_next %}<a href="?page={{ pagina.next_page_number }}">Próxima →</a>{% endif %}
+            {% if pagina.has_next %}<a href="{% querystring page=pagina.next_page_number %}">Próxima →</a>{% endif %}
         </nav>
         {% endif %}
         {% else %}
         <div class="post-empty reveal">
+            {% if tema_atual %}
+            <p>Ainda não há postagens publicadas neste tema.</p>
+            {% else %}
             <p>Ainda não há postagens publicadas por aqui, mas a Maré está a caminho.</p>
+            {% endif %}
             {% if user.is_staff %}<a class="button button-primary" href="{% url 'blog:create' %}">Criar primeira postagem</a>{% endif %}
         </div>
         {% endif %}

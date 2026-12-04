@@ -22,6 +22,15 @@
                 <span class="post-card-meta">
                     {{ postagem.published_at|date:"d/m/Y"|default:postagem.created_at|date:"d/m/Y" }}{% if postagem.author %} · {{ postagem.author.get_full_name|default:postagem.author.username }}{% endif %}
                 </span>
+                {% with temas=postagem.topics.all %}
+                {% if temas %}
+                <nav class="post-topics" aria-label="Temas da postagem">
+                    {% for tema in temas %}
+                    <a href="{% url 'blog:list' %}?tema={{ tema.code }}">{{ tema.name }}</a>
+                    {% endfor %}
+                </nav>
+                {% endif %}
+                {% endwith %}
             </header>
 
             {% if postagem.cover %}

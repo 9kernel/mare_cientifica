@@ -6,6 +6,21 @@ from django.utils.html import strip_tags
 from django.utils.text import Truncator, slugify
 
 
+class Topic(models.Model):
+    """Tema disponível para classificar as postagens."""
+
+    code = models.SlugField("identificador", primary_key=True, max_length=50)
+    name = models.CharField("nome", max_length=80)
+
+    class Meta:
+        ordering = ("name",)
+        verbose_name = "tema"
+        verbose_name_plural = "temas"
+
+    def __str__(self):
+        return self.name
+
+
 class Post(models.Model):
     """Armazena uma postagem do Observatório, em rascunho ou publicada."""
 
@@ -16,6 +31,7 @@ class Post(models.Model):
         PUBLISHED = "published", "Publicado"
 
     title = models.CharField("título", max_length=160)
+    topics = models.ManyToManyField(Topic, verbose_name="temas", blank=True)
     slug = models.SlugField("slug", max_length=190, unique=True, editable=False)
     cover = models.ImageField(
         "imagem de capa",

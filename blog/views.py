@@ -7,6 +7,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.paginator import Paginator
+from django.db import transaction
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -14,7 +15,7 @@ from django.views.decorators.http import require_POST
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from .forms import PostForm
-from .models import Post
+from .models import Post, Topic
 
 POSTS_POR_PAGINA = 6
 TAMANHO_MAXIMO_IMAGEM = 5 * 1024 * 1024  # 5 MB
@@ -27,9 +28,17 @@ FORMATOS_IMAGEM_PERMITIDOS = {"JPEG", "PNG", "GIF", "WEBP"}
 def post_list(request):
     """Exibe a lista pública de postagens publicadas, paginada."""
     postagens = Post.objects.filter(status=Post.Status.PUBLISHED)
+    temas = list(Topic.objects.all())
+    codigo = request.GET.get("tema")
+    tema_atual = next((tema for tema in temas if tema.code == codigo), None)
+    if tema_atual:
+        postagens = postagens.filter(topics=tema_atual)
     paginator = Paginator(postagens, POSTS_POR_PAGINA)
     pagina = paginator.get_page(request.GET.get("page"))
-    return render(request, "blog/post_list.html", {"pagina": pagina})
+    return render(
+        request, "blog/post_list.html",
+        {"pagina": pagina, "temas": temas, "tema_atual": tema_atual},
+    )
 
 
 def post_detail(request, slug):
@@ -61,7 +70,9 @@ def post_create(request):
             postagem = form.save(commit=False)
             postagem.author = request.user
             _definir_publicado_em(postagem)
-            postagem.save()
+            with transaction.atomic():
+                postagem.save()
+                form.save_m2m()
             messages.success(request, "Postagem salva com sucesso.")
             return redirect("blog:manage")
     else:
@@ -78,7 +89,9 @@ def post_update(request, pk):
         if form.is_valid():
             postagem = form.save(commit=False)
             _definir_publicado_em(postagem)
-            postagem.save()
+            with transaction.atomic():
+                postagem.save()
+                form.save_m2m()
             messages.success(request, "Postagem atualizada com sucesso.")
             return redirect("blog:manage")
     else:
