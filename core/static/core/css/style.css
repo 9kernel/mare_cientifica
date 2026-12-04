@@ -174,14 +174,14 @@ h3 { font-size: 1.65rem; }
 .text-link-light { margin-top: 18px; color: var(--white); }
 
 .contact { position: relative; overflow: hidden; background: var(--cream); }
-.contact::before { content: ""; position: absolute; left: -140px; bottom: -240px; width: 520px; height: 520px; border: 86px solid rgba(209,64,40,.07); border-radius: 50%; }
+.contact::before { content: ""; position: absolute; left: -190px; top: 50%; width: 480px; height: 480px; transform: translateY(-50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E%3Ccircle cx='250' cy='250' r='210' fill='none' stroke='%23d14028' stroke-opacity='.07' stroke-width='80'/%3E%3C/svg%3E") no-repeat center / contain; }
 .contact-grid { position: relative; min-width: 0; display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 90px; }
 .contact-copy p { max-width: 470px; color: var(--muted); font-size: 1.08rem; }
 .contact-copy img { width: 420px; max-width: 100%; margin-top: 34px; }
 .contact-form-card, .contact-form-card form, .form-row, .form-group { min-width: 0; max-width: 100%; }
 .contact-form-card { width: 100%; padding: 42px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
-.contact { padding-block: 72px; }
-.contato-slogan { display: flex; justify-content: center; }
+.contact { padding-block: 130px; }
+.contato-slogan { position: relative; display: flex; justify-content: center; }
 .contato-slogan img { width: min(420px, 80%); height: auto; }
 .contato-container { width: min(760px, calc(100% - 48px)); margin-inline: auto; }
 .contato-voltar { display: inline-block; margin-top: 26px; }
@@ -383,6 +383,8 @@ h3 { font-size: 1.65rem; }
     .contact-form-card { padding: 24px 16px; border-radius: 20px; }
     .post-detail-card { padding: 26px 16px; border-radius: 20px; }
     .post-card-body { padding: 20px 18px 24px; }
+    .contact { padding-block: 90px; }
+    .contact::before { width: 320px; height: 320px; left: -150px; }
     .topic-wheel { min-height: 0; gap: 66px; transform: none; }
     .topic { width: 100%; max-width: 150px; padding: 20px; font-size: .9rem; }
     .flow-arrow { width: 48px; }
