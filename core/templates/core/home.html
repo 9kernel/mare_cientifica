@@ -7,7 +7,7 @@
         <div class="hero-copy reveal">
             <span class="eyebrow">Maré Científica</span>
             <h1>Ciência que se movimenta entre pessoas, territórios e experiências.</h1>
-            <p>A Maré Científica é uma iniciativa independente de atuação socioambiental e interdisciplinar. Tem o mar como ponto de partida e atua de forma integrada em ambientes costeiros, urbanos e naturais.</p>
+            <p>Somos uma iniciativa independente socioambiental e interdisciplinar, com o mar como ponto de partida.</p>
             <div class="hero-actions">
                 <a class="button button-primary" href="#sobre">Conheça a Maré <span aria-hidden="true">↗</span></a>
                 <a class="text-link" href="#participe">Aprenda e participe <span aria-hidden="true">→</span></a>
@@ -19,9 +19,12 @@
             <span class="hero-note">mar + pessoas + território</span>
         </div>
     </div>
+
+    {% include "core/partials/onda.html" with classe="wave-onda-roxa" %}
+
     <div class="hero-manifesto">
         <div class="container manifesto-grid">
-            <p>Criamos experiências educativas, conteúdos, projetos e produtos que aproximam ciência, natureza e sociedade — despertando curiosidade, fortalecendo vínculos com os territórios e colocando o conhecimento em movimento.</p>
+            <p>Criamos experiências que aproximam ciência, natureza e sociedade, colocando o conhecimento em movimento.</p>
             <strong>Aqui ninguém<br>navega sozinho.</strong>
         </div>
         <div class="voyage-track" aria-hidden="true">
@@ -43,6 +46,8 @@
     </div>
 </section>
 
+{% include "core/partials/onda.html" with classe="wave-onda-papel" %}
+
 <section class="section about" id="sobre">
     <div class="container">
         <div class="section-heading reveal">
@@ -52,9 +57,9 @@
         <div class="about-grid">
             <div class="about-intro reveal">
                 <p class="lead">A Maré Científica nasceu do encontro entre ciência, educação, natureza e o desejo de aproximar conhecimento e sociedade.</p>
-                <p>O mar é nosso ponto de partida, mas a atuação não termina na costa. Trabalhamos também com biodiversidade, ambientes urbanos e naturais, educação ambiental e cultura oceânica, conectando diferentes conhecimentos e territórios.</p>
-                <p>Desenvolvemos oficinas, palestras, experiências educativas, expedições, projetos e conteúdos de divulgação científica.</p>
-                <p>Mais do que levar conhecimento pronto, buscamos criar espaços para descobrir, perguntar, experimentar e construir conhecimento com as pessoas.</p>
+                <p>O mar é nosso ponto de partida, mas a atuação não termina na costa: biodiversidade, ambientes urbanos, educação ambiental e cultura oceânica.</p>
+                <p>Desenvolvemos oficinas, expedições, projetos e conteúdos de divulgação científica.</p>
+                <p>Mais do que entregar conhecimento pronto, criamos espaços para descobrir, perguntar e construir junto.</p>
                 <p class="closing-line">Acreditamos que aprender também pode ser uma experiência de encontro. Com a ciência. Com a natureza. Com outras pessoas. Com o território.</p>
             </div>
             <div class="about-symbol reveal">
@@ -65,21 +70,15 @@
         <div class="story-grid">
             <article class="story-card reveal">
                 <span class="drop" aria-hidden="true"></span><p class="card-index">01</p><h3>De onde viemos</h3>
-                <p>A Maré Científica é também resultado de uma trajetória iniciada em 2013, construída entre pesquisa, educação, conservação e comunicação científica.</p>
-                <p>Ao longo desse caminho, experiências em diferentes territórios e contextos foram mostrando uma mesma necessidade: criar formas mais próximas, participativas e significativas de produzir e compartilhar conhecimento.</p>
-                <p>A Maré nasceu desse percurso e segue mudando de rota conforme novas perguntas, encontros e possibilidades aparecem.</p>
+                <p>Nascida em 2013, a Maré reúne uma trajetória entre pesquisa, educação, conservação e comunicação científica. No caminho, ficou clara a necessidade de produzir e compartilhar conhecimento de forma mais próxima e participativa. E segue mudando de rota conforme novas perguntas e encontros aparecem.</p>
             </article>
             <article class="story-card story-card-orange reveal">
                 <span class="drop" aria-hidden="true"></span><p class="card-index">02</p><h3>O que nos movimenta</h3>
-                <p>Somos movidos pela curiosidade, pelo desejo de aprender e pela vontade de transformar conhecimento em ação.</p>
-                <p>Gostamos de perguntar, escutar, experimentar e também reconhecer quando é hora de mudar de rota.</p>
-                <p>Para nós, ciência não é apenas aquilo que produzimos. É também aquilo que descobrimos quando encontramos outras pessoas, outros saberes e outros territórios.</p>
+                <p>A curiosidade nos move e o desejo de transformar conhecimento em ação. Para nós, ciência também é o que descobrimos ao encontrar outras pessoas, saberes e territórios.</p>
             </article>
             <article class="story-card story-card-red reveal">
                 <span class="drop" aria-hidden="true"></span><p class="card-index">03</p><h3>Onde queremos chegar</h3>
-                <p>Queremos construir uma Maré capaz de conectar ciência, educação, conservação e participação social em projetos que façam sentido para as pessoas e para os territórios.</p>
-                <p>Queremos produzir conhecimento com as pessoas, e não apenas para elas — criando caminhos para que perguntas, experiências e saberes também orientem aquilo que fazemos.</p>
-                <p>Estamos construindo esse caminho em movimento, uma maré de cada vez.</p>
+                <p>Queremos conectar ciência, educação, conservação e participação social em projetos com sentido para pessoas e territórios, produzindo conhecimento com elas, não apenas para elas. Uma maré de cada vez.</p>
             </article>
         </div>
     </div>
@@ -91,9 +90,8 @@
             <span class="eyebrow">Conteúdos</span>
             <h2>Nem todo aprendizado começa com uma resposta.</h2>
             <p class="lead">Às vezes, começa com uma pergunta.</p>
-            <p>Aqui compartilhamos conteúdos para despertar curiosidade, aproximar a ciência do cotidiano e olhar para a natureza com novos olhos.</p>
-            <p>Biodiversidade, mar, ambientes costeiros, cultura oceânica, educação ambiental e outros temas atravessam nossas produções.</p>
-            <p>Porque conhecimento não precisa ficar parado: pode ser descoberto, compartilhado e colocado em movimento.</p>
+            <p>Conteúdos para despertar curiosidade e aproximar a ciência do cotidiano.</p>
+            <p>Porque conhecimento não fica parado: se descobre, se compartilha, se move.</p>
         </div>
         <div class="topic-wheel reveal" aria-label="Temas dos conteúdos">
             <div class="topic topic-purple"><span>Biodiversidade</span></div>
@@ -117,6 +115,8 @@
     </div>
 </section>
 
+{% include "core/partials/onda.html" with classe="wave-onda-roxa" %}
+
 <section class="section observatory" id="observatorio">
     <div class="container observatory-grid">
         <div class="observatory-art reveal">
@@ -127,21 +127,35 @@
         <div class="observatory-copy reveal">
             <span class="eyebrow eyebrow-light">Observatório</span>
             <h2>Conhecimento também se constrói acompanhando o que acontece ao nosso redor.</h2>
-            <p>O Observatório reúne notícias, pesquisas, dados, artigos, acontecimentos e outros conteúdos que ajudam a olhar para a ciência, a natureza e os territórios em movimento.</p>
-            <p>É também um espaço para compartilhar perguntas, descobertas e referências que consideramos importantes — e para aprender junto com quem navega por aqui.</p>
+            <p>Reúne notícias, pesquisas, dados e artigos sobre ciência, natureza e territórios em movimento.</p>
+            <p>Um espaço para compartilhar perguntas, descobertas e referências, aprendendo junto.</p>
+            {% if ultimas_postagens %}
+            <div class="observatory-posts">
+                {% for postagem in ultimas_postagens %}
+                <a class="observatory-post" href="{% url 'blog:detail' postagem.slug %}">
+                    <span class="observatory-post-date">{{ postagem.published_at|date:"d/m/Y" }}</span>
+                    <span class="observatory-post-title">{{ postagem.title }}</span>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
             <div class="coming-soon"><span aria-hidden="true"></span> Novas publicações em breve</div>
+            {% endif %}
+            <a class="text-link text-link-light" href="{% url 'blog:list' %}">Ver todas as postagens <span aria-hidden="true">→</span></a>
         </div>
     </div>
 </section>
+
+{% include "core/partials/onda.html" with classe="wave-onda-branca" %}
 
 <section class="section conecta" id="conecta">
     <div class="container conecta-grid">
         <div class="conecta-copy reveal">
             <span class="eyebrow">Conecta · Diplomacia ecológica</span>
             <h2>Como podemos construir relações mais cuidadosas entre pessoas, sociedade e natureza?</h2>
-            <p>O Conecta nasce como espaço para aproximar diferentes perspectivas sobre questões ambientais e estimular conversas sobre ciência, território e participação social.</p>
-            <p>Aqui queremos explorar temas como políticas públicas, ciência cidadã, cultura oceânica e conservação, criando caminhos para que diferentes pessoas possam compartilhar conhecimentos, experiências e perguntas.</p>
-            <div class="future-note">Em uma segunda etapa: fórum, debates, consultas, contribuições do público e outras formas de participação direta.</div>
+            <p>Um espaço para aproximar perspectivas e estimular conversas sobre ciência, território e participação social.</p>
+            <p>Queremos explorar políticas públicas, ciência cidadã, cultura oceânica e conservação, abrindo espaço para trocas de conhecimentos, experiências e perguntas.</p>
+            <div class="future-note">Na segunda etapa: fórum, debates e participação direta do público.</div>
         </div>
         <div class="connection-map reveal" aria-label="Ciência, território, diálogo e participação conectados">
             <span class="connection connection-a">Ciência</span>
@@ -153,6 +167,8 @@
     </div>
 </section>
 
+{% include "core/partials/onda.html" with classe="wave-onda-laranja" %}
+
 <section class="section participate" id="participe">
     <div class="container">
         <div class="section-heading section-heading-light reveal">
@@ -161,63 +177,28 @@
         <div class="participate-grid">
             <article class="participate-card reveal">
                 <span class="card-number">01</span><h3>O que fazemos</h3>
-                <p>Criamos experiências que aproximam pessoas da ciência, da natureza e dos territórios.</p>
-                <p>Entre nossas possibilidades estão oficinas, palestras, cursos, experiências educativas, expedições, produção de materiais e projetos personalizados para diferentes públicos e contextos.</p>
-                <p>Cada proposta parte de um objetivo e pode ser construída em diálogo com quem participa.</p>
+                <p>Criamos experiências que aproximam pessoas da ciência, da natureza e dos territórios: oficinas, palestras, cursos, expedições, materiais e projetos sob medida, construídos em diálogo com cada público.</p>
             </article>
             <article class="participate-card reveal">
                 <span class="card-number">02</span><h3>O que queremos fazer acontecer</h3>
-                <p>Nem todas as ideias da Maré cabem no que conseguimos realizar hoje.</p>
-                <p>Temos projetos e experiências que queremos desenvolver nas áreas de educação ambiental, conservação, cultura oceânica, pesquisa social, memória e participação comunitária.</p>
-                <p>Algumas já estão sendo estruturadas. Outras ainda precisam de parceiros, recursos, pessoas e oportunidades para ganhar o mar.</p>
+                <p>Nem toda ideia cabe no que conseguimos realizar hoje. Educação ambiental, conservação, cultura oceânica, pesquisa social, memória e participação comunitária: projetos que esperam parceiros, recursos e oportunidades para ganhar o mar.</p>
             </article>
             <article class="participate-card participate-card-accent reveal">
                 <span class="card-number">03</span><h3>Como apoiar</h3>
-                <p>É possível apoiar a Maré por meio de parcerias, contratação de serviços, apoio a projetos, colaboração técnica, cessão de espaços, divulgação ou outras formas de contribuição.</p>
-                <p>Se você acredita em alguma dessas ideias, vamos conversar e descobrir juntos qual pode ser o próximo passo.</p>
-                <a class="text-link text-link-light" href="#contato">Vamos conversar <span aria-hidden="true">→</span></a>
+                <p>Apoie com parcerias, contratação de serviços, apoio a projetos, colaboração técnica, espaços ou divulgação. Acreditou em alguma ideia? Vamos conversar.</p>
+                <a class="text-link text-link-light" href="{% url 'core:contato' %}">Vamos conversar <span aria-hidden="true">→</span></a>
             </article>
         </div>
     </div>
 </section>
 
+{% include "core/partials/onda.html" with classe="wave-onda-creme" %}
+
 <section class="section contact" id="contato">
-    <div class="container contact-grid">
-        <div class="contact-copy reveal">
-            <span class="eyebrow">Entre nessa Maré</span><h2>Qual pode ser o próximo passo?</h2>
-            <p>Conte um pouco sobre sua ideia, seu território ou a parceria que deseja construir. A conversa pode começar por aqui.</p>
-            <img src="{% static 'core/img/mare/marca-slogan.png' %}" alt="Maré Científica — aqui ninguém navega sozinho">
-        </div>
-        <div class="contact-form-card reveal">
-            {% if messages %}{% for message in messages %}<div class="form-alert form-alert-success" role="status">{{ message }}</div>{% endfor %}{% endif %}
-            <form method="post" action="{% url 'core:home' %}#contato" novalidate>
-                {% csrf_token %}
-                <div class="form-row">
-                    <div class="form-group"><label for="{{ form.name.id_for_label }}">Nome *</label>{{ form.name }}{% for error in form.name.errors %}<span class="form-error">{{ error }}</span>{% endfor %}</div>
-                    <div class="form-group"><label for="{{ form.email.id_for_label }}">E-mail *</label>{{ form.email }}{% for error in form.email.errors %}<span class="form-error">{{ error }}</span>{% endfor %}</div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label for="{{ form.phone.id_for_label }}">Telefone</label>{{ form.phone }}{% for error in form.phone.errors %}<span class="form-error">{{ error }}</span>{% endfor %}</div>
-                    <div class="form-group"><label for="{{ form.organization.id_for_label }}">Instituição ou projeto</label>{{ form.organization }}{% for error in form.organization.errors %}<span class="form-error">{{ error }}</span>{% endfor %}</div>
-                </div>
-                <div class="form-group"><label for="{{ form.message.id_for_label }}">Mensagem *</label>{{ form.message }}{% for error in form.message.errors %}<span class="form-error">{{ error }}</span>{% endfor %}</div>
-                <div class="form-submit-row">
-                    <button class="button button-primary form-submit-button" type="submit">Enviar mensagem <span aria-hidden="true">↗</span></button>
-                    <div class="form-group captcha-group">
-                        <label for="{{ form.captcha.id_for_label }}">Digite os 3 números *</label>
-                        <div class="captcha-content">
-                            <div class="captcha-images" aria-label="Três imagens contendo o código de verificação">
-                                {% for captcha_image in captcha_images %}<img src="{{ captcha_image }}" alt="Dígito {{ forloop.counter }} do código">{% endfor %}
-                            </div>
-                            {{ form.captcha }}
-                        </div>
-                        {% for error in form.captcha.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
-                        <small class="captcha-help">Válido por 10 minutos e para um único envio.</small>
-                    </div>
-                </div>
-                {% if form.non_field_errors %}<div class="form-alert form-alert-error">{{ form.non_field_errors }}</div>{% endif %}
-            </form>
-        </div>
+    <div class="container contato-slogan reveal">
+        <img src="{% static 'core/img/mare/marca-slogan.png' %}" alt="Maré Científica: aqui ninguém navega sozinho">
     </div>
 </section>
+
+{% include "core/partials/onda.html" with classe="wave-onda-roxa-escura" %}
 {% endblock %}

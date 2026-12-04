@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "core",
+    "blog",
 ]
 
 MIDDLEWARE = [
@@ -97,5 +98,12 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+MEDIA_URL = "media/"
+MEDIA_ROOT = os.environ.get("DJANGO_MEDIA_ROOT", str(BASE_DIR / "media"))
+
+LOGIN_URL = "core:login"
+LOGIN_REDIRECT_URL = "blog:manage"
+LOGOUT_REDIRECT_URL = "core:home"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

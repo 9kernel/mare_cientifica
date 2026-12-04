@@ -1,0 +1,54 @@
+{% extends "core/base.html" %}
+
+{% load static %}
+
+{% block title %}Observatório | Maré Científica{% endblock %}
+
+{% block content %}
+<section class="section blog-list" id="blog">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">Observatório</span>
+            <h2>Postagens da Maré</h2>
+            <p>Notícias, pesquisas, dados e artigos sobre ciência, natureza e territórios em movimento.</p>
+        </div>
+
+        {% if pagina %}
+        <div class="post-grid">
+            {% for postagem in pagina %}
+            <article class="reveal">
+                <a class="post-card-link" href="{% url 'blog:detail' postagem.slug %}">
+                    <div class="post-card-cover{% if not postagem.cover %} post-card-cover-empty{% endif %}">
+                        {% if postagem.cover %}
+                        <img src="{{ postagem.cover.url }}" alt="Capa da postagem {{ postagem.title }}">
+                        {% else %}
+                        <img src="{% static 'core/img/mare/marca-transparente.png' %}" alt="">
+                        {% endif %}
+                    </div>
+                    <div class="post-card-body">
+                        <span class="post-card-meta">{{ postagem.published_at|date:"d/m/Y" }}{% if postagem.author %} · {{ postagem.author.get_full_name|default:postagem.author.username }}{% endif %}</span>
+                        <h3>{{ postagem.title }}</h3>
+                        <p>{{ postagem.display_summary }}</p>
+                        <span class="text-link">Ler postagem <span aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+
+        {% if pagina.has_other_pages %}
+        <nav class="pagination" aria-label="Paginação de postagens">
+            {% if pagina.has_previous %}<a href="?page={{ pagina.previous_page_number }}">← Anterior</a>{% endif %}
+            <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+            {% if pagina.has_next %}<a href="?page={{ pagina.next_page_number }}">Próxima →</a>{% endif %}
+        </nav>
+        {% endif %}
+        {% else %}
+        <div class="post-empty reveal">
+            <p>Ainda não há postagens publicadas por aqui, mas a Maré está a caminho.</p>
+            {% if user.is_staff %}<a class="button button-primary" href="{% url 'blog:create' %}">Criar primeira postagem</a>{% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

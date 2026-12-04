@@ -1,0 +1,42 @@
+{% extends "core/base.html" %}
+
+{% load static %}
+
+{% block title %}{{ postagem.title }} | Maré Científica{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'core/vendor/suneditor/suneditor-contents.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="section post-detail">
+    <div class="container post-detail-container">
+        {% if eh_rascunho %}
+        <div class="form-alert form-alert-error" role="status">Pré-visualização de rascunho: visível apenas para a equipe.</div>
+        {% endif %}
+
+        <article class="post-detail-card reveal">
+            <header class="post-detail-header">
+                <span class="eyebrow">Observatório</span>
+                <h1>{{ postagem.title }}</h1>
+                <span class="post-card-meta">
+                    {{ postagem.published_at|date:"d/m/Y"|default:postagem.created_at|date:"d/m/Y" }}{% if postagem.author %} · {{ postagem.author.get_full_name|default:postagem.author.username }}{% endif %}
+                </span>
+            </header>
+
+            {% if postagem.cover %}
+            <img class="post-detail-cover" src="{{ postagem.cover.url }}" alt="Capa da postagem {{ postagem.title }}">
+            {% endif %}
+
+            <div class="post-content">{{ postagem.content|safe }}</div>
+
+            <footer class="post-detail-footer">
+                <a class="text-link" href="{% url 'blog:list' %}">← Ver todas as postagens</a>
+                {% if user.is_staff %}
+                <a class="text-link" href="{% url 'blog:update' postagem.pk %}">Editar postagem <span aria-hidden="true">→</span></a>
+                {% endif %}
+            </footer>
+        </article>
+    </div>
+</section>
+{% endblock %}

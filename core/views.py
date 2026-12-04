@@ -3,12 +3,24 @@
 from django.contrib import messages
 from django.shortcuts import redirect, render
 
+from blog.models import Post
+
 from .captcha import create_captcha, validate_captcha
 from .forms import ContactForm
 
 
 def home(request):
-    """Exibe a landing page e processa o formulário de contato.
+    """Exibe a landing page com as últimas postagens do Observatório."""
+    ultimas_postagens = Post.objects.filter(status=Post.Status.PUBLISHED)[:3]
+    return render(
+        request,
+        "core/home.html",
+        {"ultimas_postagens": ultimas_postagens},
+    )
+
+
+def contato(request):
+    """Exibe a página dedicada de contato e processa o formulário.
 
     Em requisições GET, um formulário vazio é exibido. Em requisições POST,
     os dados são validados e, se estiverem corretos, a mensagem é persistida
@@ -27,7 +39,7 @@ def home(request):
                 request,
                 "Mensagem enviada com sucesso. Entraremos em contato em breve!",
             )
-            return redirect("core:home")
+            return redirect("core:contato")
         elif not captcha_is_valid and "captcha" not in form.errors:
             form.add_error(
                 "captcha",
@@ -39,6 +51,6 @@ def home(request):
     captcha_images = create_captcha(request.session)
     return render(
         request,
-        "core/home.html",
+        "core/contato.html",
         {"form": form, "captcha_images": captcha_images},
     )

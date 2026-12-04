@@ -29,7 +29,7 @@ class ContactCaptchaTests(TestCase):
         session.save()
 
     def test_page_displays_three_digit_images(self):
-        response = self.client.get(reverse("core:home"), secure=True)
+        response = self.client.get(reverse("core:contato"), secure=True)
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.content.count(b"data:image/png;base64,"), 3)
@@ -37,16 +37,16 @@ class ContactCaptchaTests(TestCase):
     def test_correct_captcha_saves_message(self):
         self.set_captcha()
 
-        response = self.client.post(reverse("core:home"), self.form_data, secure=True)
+        response = self.client.post(reverse("core:contato"), self.form_data, secure=True)
 
         self.assertEqual(response.status_code, 302)
-        self.assertEqual(response.url, reverse("core:home"))
+        self.assertEqual(response.url, reverse("core:contato"))
         self.assertEqual(ContactMessage.objects.count(), 1)
 
     def test_wrong_captcha_does_not_save_message(self):
         self.set_captcha("999")
 
-        response = self.client.post(reverse("core:home"), self.form_data, secure=True)
+        response = self.client.post(reverse("core:contato"), self.form_data, secure=True)
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "incorretos ou expiraram")
@@ -55,7 +55,7 @@ class ContactCaptchaTests(TestCase):
     def test_expired_captcha_does_not_save_message(self):
         self.set_captcha(created_at=int(time.time()) - 601)
 
-        response = self.client.post(reverse("core:home"), self.form_data, secure=True)
+        response = self.client.post(reverse("core:contato"), self.form_data, secure=True)
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(ContactMessage.objects.count(), 0)

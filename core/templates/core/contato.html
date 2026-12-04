@@ -1,0 +1,50 @@
+{% extends "core/base.html" %}
+
+{% load static %}
+
+{% block title %}Contato | Maré Científica{% endblock %}
+
+{% block content %}
+<section class="section contact" id="contato">
+    <div class="container contato-container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">Entre nessa Maré</span>
+            <h2>Qual pode ser o próximo passo?</h2>
+            <p>Conte sua ideia, seu território ou a parceria que deseja. A conversa começa por aqui.</p>
+        </div>
+
+        <div class="contact-form-card reveal">
+            {% if messages %}{% for message in messages %}<div class="form-alert form-alert-success" role="status">{{ message }}</div>{% endfor %}{% endif %}
+            <form method="post" action="{% url 'core:contato' %}" novalidate>
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group"><label for="{{ form.name.id_for_label }}">Nome *</label>{{ form.name }}{% for error in form.name.errors %}<span class="form-error">{{ error }}</span>{% endfor %}</div>
+                    <div class="form-group"><label for="{{ form.email.id_for_label }}">E-mail *</label>{{ form.email }}{% for error in form.email.errors %}<span class="form-error">{{ error }}</span>{% endfor %}</div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="{{ form.phone.id_for_label }}">Telefone</label>{{ form.phone }}{% for error in form.phone.errors %}<span class="form-error">{{ error }}</span>{% endfor %}</div>
+                    <div class="form-group"><label for="{{ form.organization.id_for_label }}">Instituição ou projeto</label>{{ form.organization }}{% for error in form.organization.errors %}<span class="form-error">{{ error }}</span>{% endfor %}</div>
+                </div>
+                <div class="form-group"><label for="{{ form.message.id_for_label }}">Mensagem *</label>{{ form.message }}{% for error in form.message.errors %}<span class="form-error">{{ error }}</span>{% endfor %}</div>
+                <div class="form-submit-row">
+                    <button class="button button-primary form-submit-button" type="submit">Enviar mensagem <span aria-hidden="true">↗</span></button>
+                    <div class="form-group captcha-group">
+                        <label for="{{ form.captcha.id_for_label }}">Digite os 3 números *</label>
+                        <div class="captcha-content">
+                            <div class="captcha-images" aria-label="Três imagens contendo o código de verificação">
+                                {% for captcha_image in captcha_images %}<img src="{{ captcha_image }}" alt="Dígito {{ forloop.counter }} do código">{% endfor %}
+                            </div>
+                            {{ form.captcha }}
+                        </div>
+                        {% for error in form.captcha.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+                        <small class="captcha-help">Válido por 10 minutos e para um único envio.</small>
+                    </div>
+                </div>
+                {% if form.non_field_errors %}<div class="form-alert form-alert-error">{{ form.non_field_errors }}</div>{% endif %}
+            </form>
+        </div>
+
+        <a class="text-link contato-voltar reveal" href="{% url 'core:home' %}">← Voltar para a página inicial</a>
+    </div>
+</section>
+{% endblock %}

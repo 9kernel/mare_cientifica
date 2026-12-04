@@ -1,0 +1,52 @@
+{% extends "core/base.html" %}
+
+{% block title %}Gerenciar postagens | Maré Científica{% endblock %}
+
+{% block content %}
+<section class="section manage-page">
+    <div class="container">
+        <div class="manage-toolbar reveal">
+            <div class="section-heading">
+                <span class="eyebrow">Equipe</span>
+                <h2>Gerenciar postagens</h2>
+            </div>
+            <a class="button button-primary" href="{% url 'blog:create' %}">Nova postagem</a>
+        </div>
+
+        {% if postagens %}
+        <div class="table-wrap reveal">
+            <table class="manage-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Título</th>
+                        <th scope="col">Situação</th>
+                        <th scope="col">Publicada em</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for postagem in postagens %}
+                    <tr>
+                        <td data-label="Título"><a class="manage-title" href="{% url 'blog:update' postagem.pk %}">{{ postagem.title }}</a></td>
+                        <td data-label="Situação"><span class="status-pill {% if postagem.is_published %}status-published{% else %}status-draft{% endif %}">{{ postagem.get_status_display }}</span></td>
+                        <td data-label="Publicada em">{{ postagem.published_at|date:"d/m/Y"|default:"" }}</td>
+                        <td data-label="Ações">
+                            <div class="manage-actions">
+                                <a class="text-link" href="{% url 'blog:update' postagem.pk %}">Editar <span aria-hidden="true">→</span></a>
+                                <a class="link-danger" href="{% url 'blog:delete' postagem.pk %}">Excluir</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="post-empty reveal">
+            <p>Nenhuma postagem criada ainda.</p>
+            <a class="button button-primary" href="{% url 'blog:create' %}">Criar primeira postagem</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

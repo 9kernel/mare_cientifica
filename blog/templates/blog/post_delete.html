@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}
+
+{% block title %}Excluir postagem | Maré Científica{% endblock %}
+
+{% block content %}
+<section class="section manage-page">
+    <div class="container post-form-container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">Equipe</span>
+            <h2>Excluir postagem</h2>
+        </div>
+
+        <form class="contact-form-card reveal" method="post">
+            {% csrf_token %}
+            <p>Tem certeza de que deseja excluir a postagem <strong>“{{ postagem.title }}”</strong>?</p>
+            <p>Essa ação não pode ser desfeita.</p>
+            <div class="form-submit-row">
+                <button class="button button-primary" type="submit">Sim, excluir</button>
+                <a class="text-link" href="{% url 'blog:manage' %}">← Cancelar e voltar</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
